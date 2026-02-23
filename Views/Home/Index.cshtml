@@ -1,0 +1,56 @@
+﻿@model ProfileViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="section-block">
+    <h1 class="section-heading">Welcome </h1>
+    <p class="section-lead">I'm a final-year IT student passionate about building clean, efficient software — from cloud-hosted web apps to Android mobile applications.</p>
+</div>
+
+<div class="section-block">
+    <div class="block-title">About Me</div>
+    <p style="color:#444;font-size:.95rem;line-height:1.8;">@Model.AboutMe</p>
+</div>
+
+<div class="section-block">
+    <div class="block-title">Top Skills</div>
+    <div class="tags">
+        @foreach (var group in Model.Skills)
+        {
+            @foreach (var skill in group.Skills.Take(4))
+            {
+                <span class="tag">@skill</span>
+            }
+        }
+    </div>
+</div>
+
+<div class="section-block">
+    <div class="block-title">Featured Projects</div>
+    <div class="project-grid">
+        @foreach (var p in Model.Projects.Take(2))
+        {
+            <div class="project-card">
+                <h3>@p.Name</h3>
+                <p>@(p.Description.Length > 100 ? p.Description.Substring(0, 100) + "…" : p.Description)</p>
+                <div class="tags" style="margin-bottom:.6rem;">
+                    @foreach (var t in p.TechStack.Take(3))
+                    {
+                        <span class="tag tag-accent">@t</span>
+                    }
+                </div>
+                @if (p.GitHubUrl != null)
+                {
+                    <a href="@p.GitHubUrl" target="_blank" class="project-link">GitHub →</a>
+                }
+            </div>
+        }
+    </div>
+    <div style="margin-top:1rem;">
+        <a asp-controller="Home" asp-action="Projects"
+           style="display:inline-block;background:#e94560;color:#fff;padding:.6rem 1.4rem;border-radius:8px;font-size:.85rem;font-weight:700;">
+            See All Projects →
+        </a>
+    </div>
+</div>

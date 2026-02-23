@@ -1,0 +1,33 @@
+﻿@model ProfileViewModel
+@{
+    ViewData["Title"] = "Projects";
+}
+
+<h1 class="section-heading">My Projects</h1>
+<p class="section-lead">A selection of work from my IIE studies — click GitHub to view the source code.</p>
+
+<div class="project-grid" style="grid-template-columns:1fr 1fr;">
+    @foreach (var p in Model.Projects)
+    {
+        <div class="project-card">
+            <h3>@p.Name</h3>
+            <p>@p.Description</p>
+            <div class="tags" style="margin-bottom:.8rem;">
+                @foreach (var t in p.TechStack)
+                {
+                    <span class="tag tag-accent">@t</span>
+                }
+            </div>
+            <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+                @if (p.GitHubUrl != null)
+                {
+                    <a href="@p.GitHubUrl" target="_blank" class="project-link"> GitHub →</a>
+                }
+                @if (p.LiveUrl != null)
+                {
+                    <a href="@p.LiveUrl" target="_blank" class="project-link"> Live Demo →</a>
+                }
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,603 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] – @Model?.FullName</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --dark: #1a1a2e;
+            --card: #16213e;
+            --accent: #e94560;
+            --blue: #0f3460;
+            --white: #f0f0f0;
+            --muted: #a0aec0;
+            --border: rgba(255,255,255,0.08);
+            --radius: 14px;
+            --ff-head: 'DM Serif Display', Georgia, serif;
+            --ff-body: 'DM Sans', system-ui, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f0f2f5;
+            font-family: var(--ff-body);
+            font-size: 16px;
+            line-height: 1.7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        a {
+            text-decoration: none;
+            transition: all .2s ease;
+        }
+
+        /* ── TOP NAVBAR ─────────────────────────────── */
+        .topbar {
+            background: var(--dark);
+            padding: .75rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,.3);
+        }
+
+        .topbar-brand {
+            font-family: var(--ff-head);
+            font-size: 1.2rem;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+            .topbar-brand:hover {
+                color: var(--accent);
+            }
+
+        .topbar-nav {
+            display: flex;
+            gap: .4rem;
+            align-items: center;
+        }
+
+            .topbar-nav a {
+                color: rgba(240,240,240,.7);
+                font-size: .85rem;
+                font-weight: 600;
+                letter-spacing: .04em;
+                text-transform: uppercase;
+                padding: .45rem 1.1rem;
+                border-radius: 8px;
+                border: 1px solid transparent;
+                transition: all .2s ease;
+            }
+
+                .topbar-nav a:hover {
+                    color: var(--white);
+                    background: rgba(255,255,255,.08);
+                    border-color: rgba(255,255,255,.12);
+                }
+
+                .topbar-nav a.active,
+                .topbar-nav a.nav-contact {
+                    background: var(--accent);
+                    color: var(--white);
+                    border-color: var(--accent);
+                }
+
+                    .topbar-nav a.nav-contact:hover {
+                        background: #c73652;
+                    }
+
+        /* ── PAGE WRAPPER ───────────────────────────── */
+        .page-wrapper {
+            max-width: 1100px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        /* ── LEFT CARD ──────────────────────────────── */
+        .profile-card {
+            background: var(--dark);
+            border-radius: var(--radius);
+            padding: 2rem 1.5rem;
+            color: var(--white);
+            position: sticky;
+            top: 80px;
+            box-shadow: 0 8px 32px rgba(0,0,0,.2);
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--ff-head);
+            font-size: 1.8rem;
+            color: var(--white);
+            margin-bottom: 1.2rem;
+        }
+
+        .profile-name {
+            font-family: var(--ff-head);
+            font-size: 1.6rem;
+            line-height: 1.2;
+            margin-bottom: .4rem;
+            color: var(--white);
+        }
+
+        .profile-title {
+            color: var(--accent);
+            font-size: .9rem;
+            font-weight: 600;
+            margin-bottom: .5rem;
+        }
+
+        .profile-location {
+            color: var(--muted);
+            font-size: .82rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 1.2rem 0;
+        }
+
+        /* Sidebar nav buttons */
+        .profile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: .5rem;
+        }
+
+            .profile-nav a {
+                display: flex;
+                align-items: center;
+                gap: .7rem;
+                padding: .65rem 1rem;
+                border-radius: 8px;
+                color: rgba(240,240,240,.75);
+                font-size: .9rem;
+                font-weight: 500;
+                border: 1px solid transparent;
+                transition: all .2s;
+            }
+
+                .profile-nav a:hover {
+                    background: rgba(255,255,255,.07);
+                    color: var(--white);
+                    border-color: var(--border);
+                }
+
+                .profile-nav a.nav-active {
+                    background: var(--accent);
+                    color: var(--white);
+                    border-color: var(--accent);
+                }
+
+                .profile-nav a .nav-icon {
+                    font-size: 1rem;
+                    width: 20px;
+                    text-align: center;
+                }
+
+        /* ── RIGHT CONTENT ──────────────────────────── */
+        .content-panel {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            box-shadow: 0 4px 24px rgba(0,0,0,.06);
+            min-height: 500px;
+        }
+
+        /* Section headings */
+        .section-heading {
+            font-family: var(--ff-head);
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: .4rem;
+        }
+
+        .section-lead {
+            color: #666;
+            font-size: .95rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 2px solid #f0f2f5;
+        }
+
+        .section-block {
+            margin-bottom: 2.5rem;
+        }
+
+            .section-block:last-child {
+                margin-bottom: 0;
+            }
+
+        .block-title {
+            font-size: .75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        /* Skills */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+        }
+
+        .tag {
+            background: #f0f2f5;
+            color: #333;
+            padding: .3rem .9rem;
+            border-radius: 999px;
+            font-size: .82rem;
+            font-weight: 500;
+            border: 1px solid #e0e0e0;
+        }
+
+        .tag-accent {
+            background: rgba(233,69,96,.08);
+            color: var(--accent);
+            border-color: rgba(233,69,96,.2);
+        }
+
+        /* Projects */
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .project-card {
+            background: #f8f9fb;
+            border: 1px solid #e8e8e8;
+            border-radius: 10px;
+            padding: 1.3rem;
+            transition: all .2s;
+        }
+
+            .project-card:hover {
+                border-color: var(--accent);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 16px rgba(233,69,96,.1);
+            }
+
+            .project-card h3 {
+                font-size: 1rem;
+                font-weight: 700;
+                color: var(--dark);
+                margin-bottom: .4rem;
+            }
+
+            .project-card p {
+                font-size: .82rem;
+                color: #666;
+                margin-bottom: .8rem;
+                line-height: 1.5;
+            }
+
+        .project-link {
+            color: var(--accent);
+            font-size: .82rem;
+            font-weight: 600;
+        }
+
+            .project-link:hover {
+                color: #c73652;
+            }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .timeline-dot {
+            flex-shrink: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            margin-top: .5rem;
+            box-shadow: 0 0 0 3px rgba(233,69,96,.2);
+        }
+
+        .timeline-body h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .timeline-meta {
+            color: var(--accent);
+            font-size: .82rem;
+            font-weight: 600;
+            margin-bottom: .3rem;
+        }
+
+        .timeline-body p {
+            font-size: .85rem;
+            color: #666;
+        }
+
+        /* Contact form */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: .4rem;
+        }
+
+            .form-group label {
+                font-size: .78rem;
+                font-weight: 700;
+                color: #666;
+                text-transform: uppercase;
+                letter-spacing: .05em;
+            }
+
+            .form-group input, .form-group textarea {
+                background: #f8f9fb;
+                border: 1.5px solid #e0e0e0;
+                border-radius: 8px;
+                color: #333;
+                font-family: var(--ff-body);
+                font-size: .9rem;
+                padding: .7rem 1rem;
+                outline: none;
+                transition: border-color .2s;
+                resize: vertical;
+            }
+
+                .form-group input:focus, .form-group textarea:focus {
+                    border-color: var(--accent);
+                    background: #fff;
+                }
+
+        .btn-submit {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: .8rem 2rem;
+            font-family: var(--ff-body);
+            font-size: .9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .2s;
+            align-self: flex-start;
+        }
+
+            .btn-submit:hover {
+                background: #c73652;
+            }
+
+        .alert {
+            padding: .9rem 1.2rem;
+            border-radius: 8px;
+            font-size: .9rem;
+            margin-bottom: 1rem;
+        }
+
+        .alert-success {
+            background: rgba(52,199,89,.1);
+            border: 1px solid rgba(52,199,89,.3);
+            color: #1a7a35;
+        }
+
+        .alert-error {
+            background: rgba(233,69,96,.1);
+            border: 1px solid rgba(233,69,96,.3);
+            color: #c73652;
+        }
+
+        /* Contact info items */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: .8rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+            font-size: .9rem;
+            color: #444;
+        }
+
+            .contact-item .ci-icon {
+                font-size: 1.1rem;
+                width: 24px;
+                text-align: center;
+            }
+
+            .contact-item a {
+                color: var(--accent);
+                font-weight: 500;
+            }
+
+                .contact-item a:hover {
+                    color: #c73652;
+                }
+
+        /* ── FOOTER ─────────────────────────────────── */
+        .site-footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: #999;
+            font-size: .82rem;
+            background: #fff;
+            border-top: 1px solid #e8e8e8;
+            margin-top: 2rem;
+        }
+
+        /* ── RESPONSIVE ─────────────────────────────── */
+        @@media (max-width: 768px) {
+            .page-wrapper {
+                grid-template-columns: 1fr;
+                margin: 1rem auto;
+            }
+
+            .profile-card {
+                position: static;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar-nav {
+                gap: .2rem;
+            }
+
+                .topbar-nav a {
+                    padding: .4rem .7rem;
+                    font-size: .75rem;
+                }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP NAV -->
+    <nav class="topbar">
+        <a class="topbar-brand" asp-controller="Home" asp-action="Index">Mhlengi Mndebele</a>
+        <div class="topbar-nav">
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <a asp-controller="Home" asp-action="About">About</a>
+            <a asp-controller="Home" asp-action="Projects">Projects</a>
+            <a asp-controller="Home" asp-action="Contact" class="nav-contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- PAGE WRAPPER: sidebar card + content -->
+    <div class="page-wrapper">
+
+        <!-- LEFT PROFILE CARD (sticky sidebar) -->
+        <aside class="profile-card">
+            <div class="profile-avatar">MM</div>
+            <div class="profile-name">@Model?.FullName</div>
+            <div class="profile-title">@Model?.Title</div>
+            <div class="profile-location">📍 @Model?.Location</div>
+            <hr class="profile-divider" />
+            <nav class="profile-nav">
+                <a asp-controller="Home" asp-action="Index">
+                    <span class="nav-icon">🏠</span> Home
+                </a>
+                <a asp-controller="Home" asp-action="About">
+                    <span class="nav-icon">👤</span> About Me
+                </a>
+                <a asp-controller="Home" asp-action="Projects">
+                    <span class="nav-icon">💻</span> Projects
+                </a>
+                <a asp-controller="Home" asp-action="Contact" class="nav-active">
+                    <span class="nav-icon">✉️</span> Contact
+                </a>
+            </nav>
+            <hr class="profile-divider" />
+            <div style="display:flex;flex-direction:column;gap:.5rem;">
+                <a href="@Model?.GitHub" target="_blank" rel="noopener"
+                   style="display:flex;align-items:center;gap:.5rem;color:rgba(240,240,240,.7);font-size:.85rem;padding:.4rem .5rem;border-radius:6px;transition:color .2s;">
+                    <span>🐙</span> GitHub
+                </a>
+                <a href="mailto:@Model?.Email"
+                   style="display:flex;align-items:center;gap:.5rem;color:rgba(240,240,240,.7);font-size:.85rem;padding:.4rem .5rem;border-radius:6px;transition:color .2s;">
+                    <span>✉️</span> @Model?.Email
+                </a>
+            </div>
+        </aside>
+
+        <!-- RIGHT CONTENT PANEL -->
+        <main class="content-panel">
+            @RenderBody()
+        </main>
+
+    </div>
+
+    <footer class="site-footer">
+        © @DateTime.Now.Year @Model?.FullName · Built with ASP.NET MVC & C#
+    </footer>
+
+    <script>
+        // Highlight active sidebar link based on current URL
+        const path = window.location.pathname.toLowerCase();
+        document.querySelectorAll('.profile-nav a').forEach(a => {
+            a.classList.remove('nav-active');
+            const href = (a.getAttribute('href') || '').toLowerCase();
+            if (
+                (path === '/' && href.includes('index')) ||
+                (path !== '/' && href !== '/' && path.includes(href.replace('/home','').replace('/','').split('/')[0]))
+            ) {
+                a.classList.add('nav-active');
+            }
+        });
+        // Top nav active
+        document.querySelectorAll('.topbar-nav a:not(.nav-contact)').forEach(a => {
+            const href = (a.getAttribute('href') || '').toLowerCase();
+            if (
+                (path === '/' && href.includes('index')) ||
+                (path !== '/' && href !== '/' && path.includes(href.replace('/home','').replace('/','').split('/')[0]))
+            ) {
+                a.style.background = 'rgba(255,255,255,.12)';
+                a.style.color = '#fff';
+            }
+        });
+    </script>
+</body>
+</html>

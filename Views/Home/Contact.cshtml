@@ -1,0 +1,58 @@
+﻿@model ProfileViewModel
+@{
+    ViewData["Title"] = "Contact";
+}
+
+<h1 class="section-heading">Get In Touch</h1>
+<p class="section-lead">I'd love to hear from you — whether it's an opportunity, a question, or just a hello!</p>
+
+<div class="contact-info">
+    <div class="contact-item">
+        <span class="ci-icon">✉️</span>
+        <a href="mailto:@Model.Email">@Model.Email</a>
+    </div>
+    <div class="contact-item">
+        <span class="ci-icon">🐙</span>
+        <a href="@Model.GitHub" target="_blank" rel="noopener">@Model.GitHub</a>
+    </div>
+    <div class="contact-item">
+        <span class="ci-icon">📍</span>
+        <span>@Model.Location</span>
+    </div>
+    <div class="contact-item">
+        <span class="ci-icon"></span>
+        <span>@Model.Contact</span>
+    </div>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">✅ @TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-error">⚠️ @TempData["Error"]</div>
+}
+
+<form asp-action="Contact" method="post" class="contact-form">
+    @Html.AntiForgeryToken()
+    <div class="form-row">
+        <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Penwell Mndebele" required />
+        </div>
+        <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="email" placeholder="penny@example.com" required />
+        </div>
+        <div class="form-group">
+            <label for="email">Your Contact</label>
+            <input type="email" id="email" name="Contact" placeholder="+27....." required />
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="I'd like to discuss..." required></textarea>
+    </div>
+    <button type="submit" class="btn-submit">Send Message </button>
+</form>
